@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InkVault - High-Converting Welcome Sequences for Skincare, Wellness & Beauty Brands</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border;
+        }
+
+        body {
+            background-color: #F8F8E7; /* Luxurious beige with golden undertones */
+            color: #333333; /* Elegant dark grey for text */
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Playfair Display', serif;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        nav {
+            position: sticky;
+            top: 0;
+            background-color: rgba(255, 255, 255, 0.9); /* Soft white */
+            padding: 1rem 2rem;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: #333333; /* Dark grey for navigation links */
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #D4AF37;
+        }
+
+        section {
+            padding: 4rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        #home {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 2rem;
+            min-height: 100vh;
+            text-align: center;
+            flex-wrap: wrap;
+        }
+
+        #home img {
+            max-width: 200px;
+            height: auto;
+        }
+
+        #home h1 {
+            font-size: 2.5rem;
+            color: #D4AF37;
+            max-width: 600px;
+        }
+
+        #about {
+            text-align: center;
+        }
+
+        #about p {
+            font-size: 1.1rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        #cases {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+            gap: 2rem;
+        }
+
+        .card {
+            background-color: #FFFFFF; /* Soft white */
+            border-radius: 10px;
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.2);
+        }
+
+        .card img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+
+        .card-content {
+            padding: 1.5rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #D4AF37;
+        }
+
+        .card p {
+            margin-bottom: 1rem;
+        }
+
+        .cta-button {
+            background-color: #D4AF37;
+            color: black;
+            padding: 0.8rem 1.5rem;
+            border-radius: 5px;
+            font-weight: 600;
+            align-self: flex-start;
+            transition: background-color 0.3s;
+        }
+
+        .cta-button:hover {
+            background-color: #b8942f;
+        }
+
+        #pricing {
+            text-align: center;
+        }
+
+        #pricing h2 {
+            color: #D4AF37;
+            margin-bottom: 2rem;
+        }
+
+        #pricing p {
+            margin-bottom: 1rem;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .packages {
+            margin: 2rem 0;
+        }
+
+        .package {
+            margin: 1rem 0;
+            font-weight: 600;
+        }
+
+        .founding-offer {
+            background-color: rgba(248, 248, 231, 0.5); /* Light beige with golden undertone */
+            padding: 1.5rem;
+            border-left: 4px solid #D4AF37;
+            margin: 2rem 0;
+        }
+
+        .founding-offer strong {
+            color: #D4AF37;
+        }
+
+        #contact {
+            text-align: center;
+        }
+
+        #contact h2 {
+            color: #D4AF37;
+            margin-bottom: 1rem;
+        }
+
+        #contact p.lead {
+            max-width: 600px;
+            margin: 0 auto 2rem;
+        }
+
+        /* Removed form styling as the form is removed */
+        .submit-button {
+            background-color: #D4AF37;
+            color: black;
+            padding: 1rem;
+            border: none;
+            border-radius: 5px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            margin-top: 1rem;
+            display: inline-block; /* Make it behave like a block element for margin auto */
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .submit-button:hover {
+            background-color: #b8942f;
+        }
+
+        footer {
+            background-color: rgba(240, 240, 240, 0.8); /* Elegant light grey */
+            padding: 2rem;
+            text-align: center;
+            border-top: 1px solid #D4AF37;
+            color: #333333; /* Dark grey for footer text */
+        }
+
+        .footer-contact-info {
+            margin-top: 1rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .footer-contact-info p {
+            margin-bottom: 0.5rem;
+        }
+
+        .social-icons a {
+            font-size: 1.8rem;
+            margin: 0 0.8rem;
+            color: #D4AF37;
+            transition: color 0.3s;
+        }
+
+        .social-icons a:hover {
+            color: #b8942f;
+        }
+
+        @media (max-width: 768px) {
+            nav ul {
+                gap: 1rem;
+            }
+
+            #home {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            #home h1 {
+                font-size: 2rem;
+            }
+
+            #cases {
+                grid-template-columns: 1fr;
+            }
+
+            section {
+                padding: 2rem 1rem;
+            }
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About Us</a></li>
+            <li><a href="#cases">Concept Project</a></li>
+            <li><a href="#pricing">Pricing</a></li>
+            <li><a href="#contact">Contact Us</a></li>
+        </ul>
+    </nav>
+
+    <section id="home">
+        <img src="https://i.postimg.cc/1z1FZFSv/Whats-App-Image-2025-09-22-at-13-49-42.jpg" alt="InkVault Logo">
+        <h1>InkVault : High-Converting Welcome Sequences for Skincare, Wellness & Beauty Brands</h1>
+    </section>
+
+    <section id="about">
+        <p>At Inkvault, we’re not here to “just get the job.” We’re here to make your business win. Every welcome sequence we create is built to sound like you—your brand, your vibe, your people. We care about connection as much as conversion, because sales aren’t just clicks and numbers; they’re trust, loyalty, and relationships. When your audience feels like they’re talking to a friend who actually gets them, buying becomes the natural next step. And better yet? They’ll keep coming back, not out of habit, but because they want to.</p>
+    </section>
+
+    <section id="cases">
+        <div class="card">
+            <img src="https://i.postimg.cc/xCLfmxky/82de1dc6-b932-4bcd-86a2-17db2126e278.jpg" alt="Herbivore Botanicals Case Study Image">
+            <div class="card-content">
+                <div>
+                    <h3>Case Study Sneak Peek: How Herbivore Botanicals Turned “Just Browsing” Into Brand Loyalty</h3>
+                    <p>Skincare is noisy. Discounts, flashy claims, endless “miracle” serums—it all blurs together. Herbivore Botanicals needed more than another welcome coupon. They needed a story.<br><br>So instead of sending two forgettable emails, I built a six-part sequence that hooked subscribers with a bold stance, earned their trust with real stories, and guided them—step by step—into becoming customers.<br><br>The result? A welcome series that didn’t just introduce Herbivore… it made people care.</p>
+                </div>
+                <a href="https://www.notion.so/Herbivore-Botanicals-2727ec0d4b038091a279f7f1a2ce7692?source=copy_link" target="_blank" class="cta-button">View Case Study + Copy</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="pricing">
+        <h2>Pricing</h2>
+        <p>Your welcome series isn’t just about emails—it’s about turning strangers into loyal customers who trust your brand and keep coming back. That’s what my funnels are built to do.</p>
+        <p>I design strategic, story-driven email sequences that:</p>
+        <ul style="max-width: 600px; margin: 1rem auto; text-align: left;">
+            <li>Build instant trust with new subscribers</li>
+            <li>Highlight your brand’s unique value</li>
+            <li>Convert curiosity into repeat customers</li>
+        </ul>
+        <div class="packages">
+            <div class="package">The Complete 6-Email Funnel → $2,500<br>A full journey from first impression to long-term loyalty.</div>
+            <div class="package">Custom Funnels (3–5 Emails) → tailored to your goals and audience. Let’s talk about what outcome you want, and I’ll recommend the best fit.</div>
+        </div>
+        <div class="founding-offer">
+            <p><strong>✨ Founding Partner Offer ✨</strong><br>For my first 3 clients, I’m offering 50% off all services. That means you’ll get a high-converting email series—crafted with the same strategy and storytelling I bring to luxury brands—for half the price.</p>
+            <p>In return, I’ll simply ask for a testimonial and permission to share the project as a case study. You walk away with a powerful funnel that drives results, and I get to prove the impact of my work. Win-win.</p>
+        </div>
+    </section>
+
+    <section id="contact">
+        <h2>Book Your Discovery Call</h2>
+        <p class="lead">Ready to turn subscribers into loyal customers? Let’s talk about your goals and how a strategic email series can get you there.<br>This is a free, 15-minute voice chat focused on your brand—so you walk away with clarity on next steps, whether we work together or not.<br>Please share a few details so I can prepare:</p>
+        <!-- The form has been removed as per user request -->
+        <button type="button" class="submit-button" onclick="window.open('https://calendly.com/inkvault-copy', '_blank')">Book Your Free 15-Minute Call</button>
+    </section>
+
+    <footer>
+        <div class="footer-contact-info">
+            <p>💼 Prefer clarity over calls? Message me directly for a concise, goal-oriented chat.</p>
+            <div class="social-icons">
+                <a href="mailto:inkvault.copy@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
+                <a href="https://www.linkedin.com/in/inkvault-welcome-sequence-consultant-40aa89370?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Fade-in on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('section').forEach(section => {
+            observer.observe(section);
+        });
+
+        // The form submission logic is no longer needed as the form has been removed.
+        // The button now directly opens Calendly.
+    </script>
+</body>
+</html>
